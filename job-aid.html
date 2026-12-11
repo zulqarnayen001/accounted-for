@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Missing tool: one-page job aid (sample)</title>
+<style>
+  :root { --ink: #14202e; --mute: #4c5a6b; --line: #c9d2dd; --navy: #16304f; --acc: #b85c00; --soft: #f2f5f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #dfe5ec; color: var(--ink); font: 14.5px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  .page { width: 8.5in; min-height: 11in; margin: 18px auto; background: #fff; padding: .45in .55in .4in; box-shadow: 0 6px 30px rgba(0,0,0,.18); }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; border-bottom: 4px solid var(--navy); padding-bottom: 10px; }
+  h1 { font-size: 28px; line-height: 1.1; margin: 0; color: var(--navy); }
+  header p { margin: 3px 0 0; color: var(--mute); font-size: 14px; }
+  .tag { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); white-space: nowrap; }
+  h2 { font-size: 15px; margin: 14px 0 6px; color: var(--navy); text-transform: uppercase; letter-spacing: .06em; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; background: var(--soft); border-left: 5px solid var(--navy); border-radius: 0 8px 8px 0; padding: 8px 11px 9px; margin: 0; }
+  .steps b { display: block; font-size: 16.5px; margin-bottom: 2px; }
+  .steps b::before { content: counter(s) ". "; color: var(--acc); }
+  .steps span { font-size: 13.5px; line-height: 1.36; display: block; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+  ul { margin: 0; padding-left: 19px; } li { margin-bottom: 3px; }
+  .check { list-style: none; padding: 0; } .check li { padding-left: 28px; position: relative; margin-bottom: 5px; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 2px; width: 15px; height: 15px; border: 2px solid var(--ink); border-radius: 3px; }
+  .say { background: #fff7ec; border: 1px solid #f0c890; border-radius: 8px; padding: 8px 12px; margin-top: 2px; }
+  .say p { margin: 0 0 4px; } .say q { font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 2px; }
+  th, td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  td.box { width: 74px; } td.who { width: 120px; }
+  footer { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; font-size: 11.5px; color: var(--mute); display: flex; justify-content: space-between; gap: 20px; }
+  .bar { max-width: 8.5in; margin: 14px auto 0; display: flex; justify-content: flex-end; }
+  button { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 8px; border: 2px solid var(--navy); background: var(--navy); color: #fff; cursor: pointer; }
+  button:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+  @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; } .bar { display: none; } @page { size: letter; margin: .5in; } }
+  @media (max-width: 880px) { .page { width: auto; margin: 0; padding: 20px; } .steps, .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" onclick="window.print()">Print this page</button></div>
+<main class="page">
+  <header>
+    <div>
+      <h1>A tool is missing. What happens next.</h1>
+      <p>Flight-line tool control · keep this with your kit</p>
+    </div>
+    <div class="tag">Sample job aid</div>
+  </header>
+
+  <h2>The four steps, in this order</h2>
+  <ol class="steps">
+    <li><b>Report</b><span>Tell your supervisor the moment you notice. Don't search first.</span></li>
+    <li><b>Hold</b><span>Raise the missing tool report. Every aircraft the kit touched since its last complete check goes on hold.</span></li>
+    <li><b>Search</b><span>Start where the record points: the last job, then the rest of the aircraft, then the bench and other kits.</span></li>
+    <li><b>Close</b><span>The tool is back in its pocket, someone else has checked, and the record says what happened.</span></li>
+  </ol>
+
+  <div class="two">
+    <section>
+      <h2>Which aircraft go on hold?</h2>
+      <ul>
+        <li>Open the kit history and find the last check marked <b>Complete</b>.</li>
+        <li>Hold every aircraft the kit was signed out to <b>after</b> that check.</li>
+        <li>Aircraft worked on before that check don't need holding.</li>
+        <li>If you can't tell, hold more aircraft, and say why in the report.</li>
+      </ul>
+      <h2>What to say to the pilot</h2>
+      <div class="say">
+        <p><q>A tool from my kit is unaccounted for. It was last used on your aircraft. The aircraft is on hold until we find it.</q></p>
+        <p>Say what's missing, where it was last used, and what happens now. Don't guess how long it will take.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Before you close the report</h2>
+      <ul class="check">
+        <li>The tool is back in its own pocket in the foam</li>
+        <li>Every other pocket in the kit is full</li>
+        <li>The report says where the tool was found</li>
+        <li>Anything else found during the search is recorded</li>
+        <li>Someone other than you has done the independent check</li>
+        <li>Your supervisor, not you, releases the aircraft</li>
+      </ul>
+      <h2>On a FOD walk, pick up</h2>
+      <ul>
+        <li>Anything loose that isn't fitted to the aircraft or on the stand's equipment list: hardware, lockwire, cable ties, caps, pens, gloves, rags.</li>
+        <li>Leave what belongs: chocks, cones, covers with streamers, the extinguisher, the tool cart.</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2>For the supervisor: three checks in the next 30 days</h2>
+  <table>
+    <thead><tr><th>Check</th><th>What good looks like</th><th class="who">Technician</th><th class="box">Date</th></tr></thead>
+    <tbody>
+      <tr><td>Watch one start-of-shift kit check</td><td>Each pocket checked against the foam, one at a time, before the kit goes to an aircraft</td><td></td><td></td></tr>
+      <tr><td>Ask: “A tool is missing. Who do you tell, and what gets held?”</td><td>Names the supervisor first, then uses the kit history to say which aircraft</td><td></td><td></td></tr>
+      <tr><td>Review one closed missing-tool report together</td><td>The record shows where the tool was, what else was found, and who did the independent check</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>Sample job aid from the practice lesson “Accounted For”. The unit, people, aircraft, software and procedures are fictional and simplified. Not an official DND or RCAF product. Follow your unit's own orders and publications.</span>
+    <span>Designed by Zulqar Nayen</span>
+  </footer>
+</main>
+</body>
+</html>

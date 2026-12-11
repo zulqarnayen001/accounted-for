@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Accounted For: design and technical notes (sample)</title>
+<style>
+  :root { --ink: #14202e; --mute: #4c5a6b; --line: #c9d2dd; --navy: #16304f; --acc: #b85c00; --soft: #f2f5f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e6ebf1; color: var(--ink); font: 17px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; background: #fff; padding: 44px 56px 56px; }
+  h1 { font-size: 38px; line-height: 1.1; margin: 0 0 6px; color: var(--navy); }
+  .sub { color: var(--mute); margin: 0 0 18px; font-size: 18px; }
+  .note { background: #fff7ec; border: 1px solid #f0c890; border-radius: 8px; padding: 10px 16px; font-size: 15.5px; }
+  nav { margin: 20px 0 6px; font-size: 15.5px; } nav a { margin-right: 16px; white-space: nowrap; }
+  a { color: #0b4f9c; } a:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+  h2 { font-size: 25px; margin: 38px 0 10px; color: var(--navy); border-bottom: 3px solid var(--navy); padding-bottom: 5px; }
+  h3 { font-size: 18.5px; margin: 20px 0 6px; }
+  p { margin: 0 0 10px; } ul, ol { margin: 0 0 10px; padding-left: 22px; } li { margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.4; margin: 8px 0 14px; }
+  caption { text-align: left; font-weight: 600; padding-bottom: 5px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  thead th { background: var(--soft); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+  tbody th { font-weight: 600; background: #fafbfd; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size: .92em; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 34px; }
+  footer { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 14px; color: var(--mute); }
+  @media (max-width: 800px) { main { padding: 22px; } .cols { grid-template-columns: 1fr; } table { font-size: 14px; } }
+  @media print { body { background: #fff; } main { padding: 0; max-width: none; } h2 { break-after: avoid; } tr { break-inside: avoid; } nav { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Accounted For</h1>
+  <p class="sub">Design and technical notes for a sample practice lesson on flight-line tool control</p>
+  <p class="note"><b>This is a sample.</b> The unit, people, aircraft, the “Linebook” software and the procedures are fictional and simplified. It is not an official DND or RCAF product, and it uses no DND or RCAF marks. It was built to show how I would design and develop a lesson of this kind, not to teach real tool control.</p>
+  <nav aria-label="Sections"><a href="#need">1 Need</a><a href="#outcomes">2 Outcomes</a><a href="#map">3 Lesson map</a><a href="#assess">4 Assessment</a><a href="#eval">5 Evaluation</a><a href="#access">6 Accessibility</a><a href="#tech">7 Build and tracking</a><a href="#real">8 To make it real</a></nav>
+
+  <h2 id="need">1. The performance need</h2>
+  <p>A new aviation technician knows that tools are controlled. What they haven't done yet is act on it under pressure: a tool is missing, an aircraft is due to launch, and the easy move is to look for it quietly. The lesson practises that moment and the work that follows, in the order it happens on the line.</p>
+  <div class="cols">
+    <div>
+      <h3>Learner</h3>
+      <ul><li>Technician new to a flying unit, trade training complete</li><li>Has used a shadow-foam toolkit; has not raised a missing-tool report on their own</li><li>Takes the lesson on a unit workstation, with or without sound</li></ul>
+    </div>
+    <div>
+      <h3>Format</h3>
+      <ul><li>One self-paced lesson, about 15 minutes, with pause and resume</li><li>One running case, then a second case with no guidance</li><li>A one-page job aid and a supervisor follow-up</li></ul>
+    </div>
+  </div>
+
+  <h2 id="outcomes">2. Outcomes</h2>
+  <table>
+    <thead><tr><th>By the end, the technician can</th><th>Shown by</th><th>Standard in the lesson</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Report a missing tool the moment they notice it</th><td>Two branching decisions (chapter 3); raising the report (chapter 4)</td><td>Reports before searching; tells the pilot what is missing, where, and what happens next</td></tr>
+      <tr><th scope="row">Search an aircraft, starting where the record points</th><td>3D search of aircraft 214 (chapter 5); FOD walk (chapter 7)</td><td>Starts at the last job; finds the tool and three other items; tells FOD from equipment that belongs</td></tr>
+      <tr><th scope="row">Close the report so the record matches what happened</th><td>Closing the report with no coaching (chapter 6)</td><td>Location, other finds, independent check and release all correct on the first submit</td></tr>
+      <tr><th scope="row">Do all of it on a case they haven't seen</th><td>Second case, two weeks later (chapter 9)</td><td>Works out from the kit history which aircraft to hold, with no hints</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="map">3. Lesson map</h2>
+  <p>The sequence follows Gagné's nine events. Each chapter also has a job under Merrill's first principles: the whole lesson is one real problem, and the learner moves from seeing it done, to doing it with help, to doing it alone on a new case.</p>
+  <table>
+    <thead><tr><th>Chapter</th><th class="n">Time</th><th>What the learner does</th><th>Method</th><th>Gagné</th><th>Merrill</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. 05:40</th><td class="n">0:35</td><td>Watches the shift start. The 10 mm pocket in the kit is empty, and 214 launches at 06:30.</td><td>Film opening, narrated, point-of-view</td><td>1 Gain attention</td><td>Problem</td></tr>
+      <tr><th scope="row">2. What you'll do</th><td class="n">0:45</td><td>Reads three outcomes. Answers a poll about where missing tools turn up.</td><td>Objectives; poll with no wrong answer</td><td>2 Objectives<br>3 Recall</td><td>Activation</td></tr>
+      <tr><th scope="row">3. Speak up</th><td class="n">1:20</td><td>Chooses a first move, then what to tell the pilot.</td><td>Branching scenario. A wrong choice plays out before the feedback, then rewinds.</td><td>4 Present<br>5 Guide</td><td>Demonstration by consequence</td></tr>
+      <tr><th scope="row">4. Raise the report</th><td class="n">1:50</td><td>Watches the report being raised, then raises it with prompts.</td><td>Software simulation: Watch, then Try</td><td>4 Present<br>5 Guide</td><td>Demonstration, application</td></tr>
+      <tr><th scope="row">5. Search the aircraft</th><td class="n">2:30</td><td>Inspects six stations on a 3D aircraft in any order and decides what to do at each.</td><td>Real-time 3D inspection</td><td>6 Perform<br>7 Feedback</td><td>Application</td></tr>
+      <tr><th scope="row">6. Close the report</th><td class="n">1:20</td><td>Records where the tool was, what else was found, who checked, and asks for release.</td><td>Software simulation: Do, scored on the first submit</td><td>6 Perform<br>7 Feedback</td><td>Application</td></tr>
+      <tr><th scope="row">7. FOD walk</th><td class="n">1:40</td><td>Finds six items that don't belong on the stand in 90 seconds.</td><td>Timed game with decoys</td><td>6 Perform<br>7 Feedback</td><td>Application (speed)</td></tr>
+      <tr><th scope="row">8. Send-off</th><td class="n">0:45</td><td>Sees 214 start and leave, 20 minutes late.</td><td>Story close</td><td>7 Feedback</td><td>Integration</td></tr>
+      <tr><th scope="row">9. Two weeks later</th><td class="n">2:00</td><td>A different tool, three aircraft, no prompts. Uses the kit history to decide which aircraft to hold and where to search.</td><td>Transfer case</td><td>8 Assess<br>9 Transfer</td><td>Application on a new problem</td></tr>
+      <tr><th scope="row">10. Debrief</th><td class="n">0:40</td><td>Sees results by skill, three takeaways, the job aid, a three-question survey, and what was sent to the LMS.</td><td>Debrief</td><td>9 Retention and transfer</td><td>Integration</td></tr>
+    </tbody>
+  </table>
+  <h3>Design choices worth pointing out</h3>
+  <ul>
+    <li><b>Consequence before feedback.</b> A poor choice is shown happening (the aircraft taxis with the socket still aboard) before any text explains it. The learner then goes back and chooses again.</li>
+    <li><b>Second-best answers are treated as second-best.</b> “Search first” isn't wrong in the way “say nothing” is wrong. It gets “Good call”, one “Better” line, and part marks.</li>
+    <li><b>The software is checked the way real software is.</b> The form validates when it's submitted, not field by field, and every wrong entry has its own message.</li>
+    <li><b>The second case can't be answered from memory.</b> One distractor is the correct answer to the first case. The right answer has to be read from the kit history: the kit was checked complete between the two jobs, so only the later aircraft needs holding.</li>
+    <li><b>Reviewer layer.</b> Press <code>D</code> in the lesson to see a short design note for each chapter.</li>
+  </ul>
+
+  <h2 id="assess">4. Assessment</h2>
+  <p>The score is out of 100 and the pass mark is 80. Only first attempts count, so going back to fix an answer teaches but doesn't change the mark. Hints never run out, and using one costs the gold medal for that skill, not the pass.</p>
+  <table>
+    <thead><tr><th>Skill (medal)</th><th>Where</th><th>What is scored</th><th class="n">Marks</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Spoke up</th><td>Chapter 3</td><td>First move (8) and what to tell the pilot (8). Best answer full marks, second-best half.</td><td class="n">16</td></tr>
+      <tr><th scope="row">Searched the aircraft</th><td>Chapter 5</td><td>Six stations at 4 marks each: the right action on the first choice.</td><td class="n">24</td></tr>
+      <tr><th scope="row">Closed the record</th><td>Chapter 6</td><td>Five entries at 4 marks each, on the first submit.</td><td class="n">20</td></tr>
+      <tr><th scope="row">Walked the apron</th><td>Chapter 7</td><td>Six finds inside the time. A decoy costs five seconds.</td><td class="n">10</td></tr>
+      <tr><th scope="row">Worked it out alone</th><td>Chapter 9</td><td>The report for the new case (20) and where the search starts (10).</td><td class="n">30</td></tr>
+    </tbody>
+  </table>
+  <p>The poll in chapter 2 and the survey in chapter 10 are recorded but carry no marks. The worked example in chapter 4 (Try) is practice and is not scored.</p>
+
+  <h2 id="eval">5. Evaluation plan</h2>
+  <table>
+    <thead><tr><th>Kirkpatrick level</th><th>Question</th><th>How this lesson gathers it</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Reaction</th><td>Was it relevant and believable?</td><td>Three ratings in the debrief, sent to the LMS as unscored responses: usable on the next shift, practice felt like the task, feedback was clear.</td></tr>
+      <tr><th scope="row">2. Learning</th><td>Can they do it in the lesson?</td><td>First-attempt score by skill, with every response recorded as an interaction, so an analyst can see which entries people get wrong.</td></tr>
+      <tr><th scope="row">3. Behaviour</th><td>Do they do it on the line?</td><td>The job aid has a supervisor checklist for the next 30 days: watch one kit check, ask one question, review one closed report.</td></tr>
+      <tr><th scope="row">4. Results</th><td>Did anything change for the unit?</td><td>Suggested measures, to be agreed with the unit from records it already keeps: time from a tool being noticed missing to the report being raised; share of missing-tool reports closed with an independent check recorded; FOD items picked up per walk; tool-control findings at inspections.</td></tr>
+    </tbody>
+  </table>
+  <p>Level 4 measures are suggestions only. They depend on what the unit records today, and I'd confirm them with the training authority before the lesson went out.</p>
+
+  <h2 id="access">6. Accessibility</h2>
+  <div class="cols">
+    <div>
+      <h3>Built in</h3>
+      <ul>
+        <li>Every task has a keyboard path, including the 3D search and the FOD walk (station buttons and a list of what is visible from each viewpoint)</li>
+        <li>Captions for every spoken line, a full transcript, and a text description of each picture</li>
+        <li>Pause stops the voice, sound, animation, timers and the walk clock</li>
+        <li>A reduced-motion setting, which also follows the operating-system preference</li>
+        <li>If the browser can't draw 3D, the same chapters run with still pictures and the same choices</li>
+        <li>Body text at 24 px on a 1280-wide stage; the stage scales to the window</li>
+        <li>Nothing depends on colour alone: correct and incorrect states also carry a mark and words</li>
+        <li>The timed walk is 10 of 100 marks, so the lesson can be passed without it</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Checked so far, and not yet</h3>
+      <ul>
+        <li>Checked: every chapter played through in a Chromium browser with keyboard and pointer; captions and transcript; pause and resume</li>
+        <li>Not yet done: a full screen-reader pass (JAWS and NVDA), a contrast audit against WCAG 2.1 AA, and testing in Firefox and Safari</li>
+        <li>For a production lesson I'd run those before client review and include the results in the handover</li>
+      </ul>
+      <h3>Official languages</h3>
+      <p>Most learner-facing text sits in two files (<code>src/lines.js</code> and <code>src/linebook.js</code>), and each voice clip is a separate file named after its line. A French version is a translation of that text plus a new set of clips, with no change to the lesson logic.</p>
+    </div>
+  </div>
+
+  <h2 id="tech">7. Build and tracking</h2>
+  <div class="cols">
+    <div>
+      <h3>How it's built</h3>
+      <ul>
+        <li>Plain JavaScript, HTML and CSS. No authoring tool and no libraries.</li>
+        <li>No outside requests of any kind (no web fonts, no analytics), so it runs on a closed network.</li>
+        <li>The aircraft was modelled in Blender and is drawn in the browser with WebGL. The apron, hangar and equipment are generated in code.</li>
+        <li>Pictures are digital gouache illustrations. Voices are narrator plus three characters.</li>
+        <li>One folder publishes three ways: a web folder, a SCORM 1.2 package and a SCORM 2004 4th Edition package.</li>
+      </ul>
+      <h3>Files</h3>
+      <table>
+        <tbody>
+          <tr><th scope="row"><code>index.html</code></th><td>The lesson page</td></tr>
+          <tr><th scope="row"><code>src/</code></th><td>Lesson text, tracking, 3D scene, practice software, engine and chapters</td></tr>
+          <tr><th scope="row"><code>assets/</code></th><td>Pictures, voice clips and sound</td></tr>
+          <tr><th scope="row"><code>job-aid.html</code></th><td>The printable one-page job aid</td></tr>
+          <tr><th scope="row"><code>tools/</code></th><td>Build, package check, local server and the Blender model script</td></tr>
+          <tr><th scope="row"><code>lms_test/</code></th><td>A small test LMS for checking the packages on this computer</td></tr>
+          <tr><th scope="row"><code>dist/</code></th><td>Built web folder and the two SCORM zip files</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>What the LMS receives</h3>
+      <ul>
+        <li>The lesson finds a SCORM 2004 or SCORM 1.2 API by itself. With neither, it runs as a preview and keeps progress in the browser.</li>
+        <li>Completion, pass or fail against the mark of 80, the score, and time spent</li>
+        <li>One interaction record for each scored response, with the learner's answer, the correct answer, the result and the time taken</li>
+        <li>Bookmark and results in suspend data, so a learner who leaves comes back to the same chapter with their marks</li>
+        <li>Optional xAPI statements (initialized, progressed, answered, passed or failed, terminated) when the launch link names a learning record store</li>
+        <li>The last tab of the debrief lists every call the lesson made, which makes LMS troubleshooting quicker</li>
+      </ul>
+      <h3>To run, build and check</h3>
+      <ul>
+        <li>Run: <code>python tools/serve.py 8771</code>, then open <code>http://localhost:8771/</code></li>
+        <li>Build the packages: <code>python tools/build.py</code></li>
+        <li>Check the packages: <code>python tools/test_packages.py</code></li>
+        <li>Test LMS: open <code>http://localhost:8771/lms_test/</code></li>
+        <li>Jump to a chapter: add <code>?chapter=search</code> to the address. Reviewer notes: add <code>?notes=1</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="real">8. What I'd need to make this real</h2>
+  <p>The sample's procedure is a plausible simplification. Before any of it went in front of technicians, these are the things I'd settle with the subject-matter experts and the training authority.</p>
+  <ul>
+    <li>The governing orders and publications for tool control and FOD at the unit, and where the unit's practice differs from them</li>
+    <li>The real reporting chain, the real form or system, and who is allowed to hold and release an aircraft</li>
+    <li>The aircraft type, its access panels and the stations a search actually covers, with photographs or CAD for the 3D model</li>
+    <li>Two or three real incidents (cleared for training use) to replace the invented case</li>
+    <li>Terminology, rank and trade names, and the tone technicians use with aircrew</li>
+    <li>Security classification of every asset, the target LMS and its SCORM edition, and the workstation and browser standard</li>
+    <li>Translation, review in both official languages, and approved voice talent</li>
+  </ul>
+
+  <footer>Sample lesson and notes designed and developed by Zulqar Nayen. Fictional unit, people, aircraft, software and procedures. Not an official DND or RCAF product.</footer>
+</main>
+</body>
+</html>
