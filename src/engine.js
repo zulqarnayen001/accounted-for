@@ -415,8 +415,16 @@
   }
   /* pause freezes the voice, sound, animations, the 3D scene and every timer */
   const held = [];
+  /* the menu pauses the lesson while it is open, and hands it back when it closes without a jump */
+  let menuHeld = false;
+  function menuSync() {
+    const on = $("#chapters").classList.contains("on");
+    if (on && started && !PAUSED) { setPaused(true); menuHeld = true; }
+    else if (!on && menuHeld) { menuHeld = false; setPaused(false); }
+  }
   function setPaused(v) {
     if (v === PAUSED || (v && !started)) return;
+    if (!v) { menuHeld = false; $("#chapters").classList.remove("on"); }
     PAUSED = v;
     document.body.classList.toggle("playing", !v);
     $("#pauseOv").classList.toggle("on", v);
@@ -456,7 +464,7 @@
     else if (!PAUSED && started) { if (musicVol) setMusic(musicVol); if (ambCur._k) { ambCur.play().catch(() => {}); fade(ambCur, 0.26, 600); } }
   }
   function toggleNotes(v) { P.notes = v ?? !P.notes; document.body.classList.toggle("notes-on", P.notes); $("#notesBtn").setAttribute("aria-pressed", P.notes); $("#optNotes").checked = P.notes; }
-  const drawer = (id, on) => { const el = $(id); const v = on ?? !el.classList.contains("on"); ["#chapters", "#transcript", "#about"].forEach((x) => x !== id && $(x).classList.remove("on")); el.classList.toggle("on", v); if (v) { const f = el.querySelector("button, [tabindex]"); f && f.focus({ preventScroll: true }); } };
+  const drawer = (id, on) => { const el = $(id); const v = on ?? !el.classList.contains("on"); ["#chapters", "#transcript", "#about"].forEach((x) => x !== id && $(x).classList.remove("on")); el.classList.toggle("on", v); menuSync(); if (v) { const f = (id === "#chapters" && el.querySelector(".ch.cur")) || el.querySelector(id === "#chapters" ? ".ch" : "button, [tabindex]"); f && f.focus({ preventScroll: true }); } };
 
   $("#plPlay").onclick = () => (started ? setPaused(!PAUSED) : begin());
   $("#pauseOv").onclick = () => setPaused(false);
@@ -478,7 +486,7 @@
     else if (k === "t") drawer("#transcript");
     else if (k === "d") toggleNotes();
     else if (k === "i") drawer("#about");
-    else if (k === "escape") ["#chapters", "#transcript", "#about"].forEach((x) => $(x).classList.remove("on"));
+    else if (k === "escape") { ["#chapters", "#transcript", "#about"].forEach((x) => $(x).classList.remove("on")); menuSync(); }
     else if (keyPick && /^[1-4]$/.test(k)) keyPick(+k);
   });
 

@@ -71,6 +71,7 @@
         <div class="row">
           <button class="btn primary big" id="startBtn">Start the shift ▸</button>
           <button class="btn ghost big" id="resumeBtn" hidden>Carry on where you left off</button>
+          <button class="btn ghost big" id="menuStart">Choose a chapter</button>
         </div>
         <div class="opts">
           <label><input type="checkbox" id="optCc" checked> Captions</label>
@@ -85,7 +86,7 @@
 
     <button id="pauseOv" aria-label="Paused. Resume"><span class="po-disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="po-t">Paused</span><span class="po-s">Select or press Space to carry on</span></button>
 
-    <nav id="chapters" aria-label="Chapters"></nav>
+    <nav id="chapters" aria-label="Menu: chapters"></nav>
     <aside id="transcript" aria-label="Transcript"><h2>Transcript</h2><div id="trList"></div></aside>
     <aside id="about" aria-label="About this sample" role="dialog"></aside>
   </div>
@@ -102,7 +103,7 @@
       <button class="pl-btn txt" id="trBtn" title="Transcript (T)">Transcript</button>
       <button class="pl-btn txt" id="notesBtn" aria-pressed="false" title="Design notes (D)">Notes</button>
       <button class="pl-btn txt" id="aboutBtn" title="About this sample (I)">About</button>
-      <button class="pl-btn" id="menuBtn" aria-label="Chapters menu (P)" title="Chapters (P)"><svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+      <button class="pl-btn txt" id="menuBtn" aria-label="Menu: jump to any chapter (P)" title="Menu: jump to any chapter (P)"><svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>Menu</button>
     </div>
   </div>
  </div>

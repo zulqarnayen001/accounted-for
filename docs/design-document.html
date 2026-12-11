@@ -35,7 +35,7 @@
 <main>
   <h1>Accounted For</h1>
   <p class="sub">Design and technical notes for a sample practice lesson on flight-line tool control</p>
-  <p class="note"><b>This is a sample.</b> The unit, people, aircraft, the “Linebook” software and the procedures are fictional and simplified. It is not an official DND or RCAF product, and it uses no DND or RCAF marks. It was built to show how I would design and develop a lesson of this kind, not to teach real tool control.</p>
+  <p class="note"><b>This is a sample.</b> The unit, people, aircraft, the “Linebook” software and the procedures are fictional and simplified. It is not an official DND or RCAF product, and it uses no DND or RCAF marks. I built it to show how I would design and develop a lesson like this. It doesn't teach real tool control.</p>
   <nav aria-label="Sections"><a href="#need">1 Need</a><a href="#outcomes">2 Outcomes</a><a href="#map">3 Lesson map</a><a href="#assess">4 Assessment</a><a href="#eval">5 Evaluation</a><a href="#access">6 Accessibility</a><a href="#tech">7 Build and tracking</a><a href="#real">8 To make it real</a></nav>
 
   <h2 id="need">1. The performance need</h2>
@@ -85,11 +85,12 @@
     <li><b>Second-best answers are treated as second-best.</b> “Search first” isn't wrong in the way “say nothing” is wrong. It gets “Good call”, one “Better” line, and part marks.</li>
     <li><b>The software is checked the way real software is.</b> The form validates when it's submitted, not field by field, and every wrong entry has its own message.</li>
     <li><b>The second case can't be answered from memory.</b> One distractor is the correct answer to the first case. The right answer has to be read from the kit history: the kit was checked complete between the two jobs, so only the later aircraft needs holding.</li>
-    <li><b>Reviewer layer.</b> Press <code>D</code> in the lesson to see a short design note for each chapter.</li>
+    <li><b>A menu for reviewers and learners.</b> The Menu button in the player bar (or the <code>P</code> key) lists all ten chapters with what each one contains. You can jump to any chapter at any time, and each one works on its own.</li>
+    <li><b>Design notes for reviewers.</b> Press <code>D</code> in the lesson to see a short design note for each chapter.</li>
   </ul>
 
   <h2 id="assess">4. Assessment</h2>
-  <p>The score is out of 100 and the pass mark is 80. Only first attempts count, so going back to fix an answer teaches but doesn't change the mark. Hints never run out, and using one costs the gold medal for that skill, not the pass.</p>
+  <p>The score is out of 100 and the pass mark is 80. Only first attempts count, so going back to fix an answer teaches but doesn't change the mark. Hints never run out. Using one costs the gold medal for that skill, but it doesn't affect the pass.</p>
   <table>
     <thead><tr><th>Skill (medal)</th><th>Where</th><th>What is scored</th><th class="n">Marks</th></tr></thead>
     <tbody>
@@ -181,13 +182,13 @@
         <li>Build the packages: <code>python tools/build.py</code></li>
         <li>Check the packages: <code>python tools/test_packages.py</code></li>
         <li>Test LMS: open <code>http://localhost:8771/lms_test/</code></li>
-        <li>Jump to a chapter: add <code>?chapter=search</code> to the address. Reviewer notes: add <code>?notes=1</code>.</li>
+        <li>Jump to a chapter: use the Menu, or add <code>?chapter=search</code> to the address. Reviewer notes: add <code>?notes=1</code>.</li>
       </ul>
     </div>
   </div>
 
   <h2 id="real">8. What I'd need to make this real</h2>
-  <p>The sample's procedure is a plausible simplification. Before any of it went in front of technicians, these are the things I'd settle with the subject-matter experts and the training authority.</p>
+  <p>The procedure in this sample is simplified and partly invented. Before any of it went in front of technicians, I'd settle these things with the subject-matter experts and the training authority.</p>
   <ul>
     <li>The governing orders and publications for tool control and FOD at the unit, and where the unit's practice differs from them</li>
     <li>The real reporting chain, the real form or system, and who is allowed to hold and release an aircraft</li>

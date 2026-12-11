@@ -34,9 +34,12 @@
   $("#rotateOk").onclick = () => $("#rotate").classList.add("off");
   if (E.params.get("chapter")) E.setStart(E.params.get("chapter"));
 
-  $("#chapters").innerHTML = `<h2>Chapters</h2>` + CHS.map(([id, t], i) => `<button class="ch" data-ch="${id}"><b>${i + 1}</b>${t}</button>`).join("") +
-    `<p>Every chapter can be opened on its own, so a reviewer can go straight to any part. Scores count the first time through.</p>`;
+  $("#chapters").innerHTML = `<div class="ch-head"><h2>Menu</h2><p>Jump to any chapter. Each one works on its own.</p><button class="ch-x" id="menuClose" aria-label="Close the menu (Escape)">×</button></div><div class="ch-grid">` +
+    CHS.map(([id, t, , , what], i) => `<button class="ch" data-ch="${id}"><b>${i + 1}</b><span><strong>${t}</strong><small>${what}</small></span></button>`).join("") +
+    `</div><p class="ch-foot">Scores count the first time you go through a chapter.</p>`;
   $("#chapters").querySelectorAll(".ch").forEach((b) => (b.onclick = () => E.begin(b.dataset.ch)));
+  $("#menuClose").onclick = () => E.drawer("#chapters", false);
+  $("#menuStart").onclick = () => E.drawer("#chapters", true);
 
   $("#about").innerHTML = `<h2>About this sample</h2><div class="cols"><div>
       <h3>What it shows</h3><ul><li>A film opening, then one case carried through every chapter</li><li>Branching decisions where a wrong choice plays out before the feedback</li>
@@ -46,7 +49,7 @@
     </div><div>
       <h3>Accessibility</h3><ul><li>Every task can be done with the keyboard, including the 3D chapters</li><li>Captions, a full transcript, and a text description for every picture</li>
       <li>Pause stops everything: voice, timers, animation and the walk clock</li><li>A reduced-motion setting, and a version of the 3D chapters that works without 3D graphics</li></ul>
-      <h3>Keys</h3><p><kbd>Space</kbd> pause · <kbd>←</kbd> replay line · <kbd>→</kbd> skip line · <kbd>1</kbd>–<kbd>3</kbd> choose · <kbd>C</kbd> captions · <kbd>M</kbd> sound · <kbd>T</kbd> transcript · <kbd>P</kbd> chapters · <kbd>D</kbd> design notes · <kbd>Shift</kbd>+arrows look around</p>
+      <h3>Keys</h3><p><kbd>Space</kbd> pause · <kbd>←</kbd> replay line · <kbd>→</kbd> skip line · <kbd>1</kbd>–<kbd>3</kbd> choose · <kbd>C</kbd> captions · <kbd>M</kbd> sound · <kbd>T</kbd> transcript · <kbd>P</kbd> menu · <kbd>D</kbd> design notes · <kbd>Shift</kbd>+arrows look around</p>
       <h3>How it's built</h3><p>Plain JavaScript, HTML and CSS. No authoring tool, no libraries and no outside requests, so it runs on a closed network. The aircraft is drawn in WebGL.</p>
     </div></div>
     <div class="foot"><span>${escH(TEXT.disclaimer)}<br>Designed and developed by Zulqar Nayen.</span><button class="btn primary" id="aboutClose">Close</button></div>`;

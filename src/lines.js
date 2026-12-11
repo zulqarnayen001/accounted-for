@@ -92,21 +92,21 @@ window.TEXT = {
   title: "Accounted For",
   kicker: "Sample practice lesson · Flight-line tool control",
   lede: "A 10 mm socket is missing from your toolkit, and aircraft 214 launches in fifty minutes. Decide what happens next, find it, and put the record right.",
-  meta: "About 15 minutes · Pause any time with Space",
+  meta: "About 15 minutes · Space pauses · The Menu jumps to any chapter",
   disclaimer: "Sample lesson. The unit, people, aircraft, software and procedures are fictional and simplified. Not an official DND or RCAF product.",
 
-  /* id, title, rough seconds (sets the width on the seek bar), voiced lines in the chapter */
+  /* id, title, rough seconds (sets the width on the seek bar), voiced lines in the chapter, what the menu says is in it */
   chapters: [
-    ["opening", "05:40", 34, 5],
-    ["brief", "What you'll do", 45, 3],
-    ["decide", "Speak up", 80, 8],
-    ["report", "Raise the report", 110, 8],
-    ["search", "Search the aircraft", 150, 5],
-    ["record", "Close the report", 80, 2],
-    ["walk", "FOD walk", 100, 2],
-    ["sendoff", "Send-off", 45, 3],
-    ["transfer", "Two weeks later", 120, 3],
-    ["debrief", "Debrief", 40, 1],
+    ["opening", "05:40", 34, 5, "Film opening"],
+    ["brief", "What you'll do", 45, 3, "Objectives and a quick poll"],
+    ["decide", "Speak up", 80, 8, "Two branching decisions"],
+    ["report", "Raise the report", 110, 8, "Software simulation: watch, try, do"],
+    ["search", "Search the aircraft", 150, 5, "3D aircraft search, six stations"],
+    ["record", "Close the report", 80, 2, "Scored software task"],
+    ["walk", "FOD walk", 100, 2, "Timed 3D game, ninety seconds"],
+    ["sendoff", "Send-off", 45, 3, "Short closing scene"],
+    ["transfer", "Two weeks later", 120, 3, "A second case with no hints"],
+    ["debrief", "Debrief", 40, 1, "Results, job aid, survey, LMS log"],
   ],
 
   objectives: [
